@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshta Nigudkar — Associate Creative Director</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEAE2;
+    --paper-deep:#E3DFD4;
+    --ink:#1B1D1F;
+    --teal:#0E5E5E;
+    --teal-deep:#0A4747;
+    --brass:#A9814A;
+    --stone:#8A8880;
+    --line: rgba(27,29,31,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:var(--paper);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(237,234,226,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .mark{
+    font-family:'Fraunces',serif;font-weight:600;font-size:20px;letter-spacing:0.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .mark .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .navlinks{display:flex;gap:36px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;}
+  .navlinks a{color:var(--ink);text-decoration:none;position:relative;padding-bottom:3px;opacity:0.75;transition:opacity .25s;}
+  .navlinks a:hover{opacity:1;}
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--teal);transition:width .3s;}
+  .navlinks a:hover::after{width:100%;}
+  .navburger{display:none;font-family:'Space Mono',monospace;font-size:12px;background:none;border:1px solid var(--ink);padding:8px 12px;cursor:pointer;color:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 0 120px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--teal-deep);
+    display:flex;align-items:center;gap:14px;margin-bottom:28px;
+  }
+  .eyebrow .rule{flex:0 0 40px;height:1px;background:var(--teal-deep);}
+  .hero-grid{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;
+  }
+  h1.nameplate{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(56px,9vw,128px);
+    line-height:0.92;
+    letter-spacing:-0.02em;
+  }
+  h1.nameplate em{font-style:italic;font-weight:300;color:var(--teal-deep);}
+  .hero-side{
+    display:flex;flex-direction:column;align-items:flex-end;gap:26px;
+    position:relative;
+  }
+  .stamp{
+    width:132px;height:132px;border-radius:50%;
+    border:2px solid var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-14deg);
+    flex-shrink:0;
+    position:relative;
+    transition:transform .5s ease;
+  }
+  .stamp:hover{transform:rotate(0deg) scale(1.04);}
+  .stamp svg{width:100%;height:100%;position:absolute;top:0;left:0;animation:spin 22s linear infinite;}
+  .stamp .center{
+    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.05em;
+    text-align:center;color:var(--teal-deep);line-height:1.3;
+  }
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .hero-copy{max-width:640px;margin-top:34px;font-size:18px;color:#3a3d3f;}
+  .hero-actions{display:flex;gap:18px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:16px 28px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);
+    display:inline-flex;align-items:center;gap:10px;transition:all .25s;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .btn.primary:hover{background:var(--teal-deep);border-color:var(--teal-deep);}
+  .btn:not(.primary):hover{background:var(--ink);color:var(--paper);}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding-bottom:22px;margin-bottom:50px;border-bottom:1px solid var(--line);
+  }
+  .section-head h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:34px;letter-spacing:-0.01em;
+  }
+  .section-head .meta{font-family:'Space Mono',monospace;font-size:12px;color:var(--stone);letter-spacing:0.05em;}
+
+  /* ---------- CONTENTS / PROJECTS ---------- */
+  section{padding:90px 0;}
+  #work{background:var(--paper-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  .toc-item{
+    display:grid;grid-template-columns:56px 1.3fr 1fr 90px;gap:24px;align-items:center;
+    padding:28px 0;border-bottom:1px solid var(--line);
+    cursor:pointer;position:relative;overflow:hidden;
+    transition:padding-left .3s ease;
+  }
+  .toc-item:hover{padding-left:16px;}
+  .toc-item:last-child{border-bottom:none;}
+  .toc-num{font-family:'Space Mono',monospace;color:var(--brass);font-size:14px;}
+  .toc-name{font-family:'Fraunces',serif;font-size:30px;font-weight:500;transition:color .25s;}
+  .toc-item:hover .toc-name{color:var(--teal-deep);}
+  .toc-tag{font-family:'Space Mono',monospace;font-size:12px;color:var(--stone);letter-spacing:0.03em;text-transform:uppercase;}
+  .toc-arrow{font-family:'Space Mono',monospace;font-size:20px;text-align:right;color:var(--teal-deep);opacity:0;transform:translateX(-8px);transition:all .3s;}
+  .toc-item:hover .toc-arrow{opacity:1;transform:translateX(0);}
+  .swatch{
+    position:absolute;left:0;top:0;bottom:0;width:6px;transform:scaleY(0);transform-origin:bottom;transition:transform .3s ease;
+  }
+  .toc-item:hover .swatch{transform:scaleY(1);}
+
+  /* project detail cards */
+  .plates{display:flex;flex-direction:column;gap:2px;margin-top:70px;}
+  .plate{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    background:var(--paper);border:1px solid var(--line);
+  }
+  .plate:nth-child(even) .plate-visual{order:2;}
+  .plate-visual{
+    min-height:320px;position:relative;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .plate-visual .brandtype{
+    font-family:'Fraunces',serif;font-weight:600;font-size:44px;color:rgba(255,255,255,0.92);
+    letter-spacing:-0.01em;text-align:center;padding:0 20px;
+  }
+  .plate-visual::before{
+    content:'';position:absolute;inset:0;opacity:0.15;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,0.5) 0 2px, transparent 2px 26px);
+  }
+  .plate-body{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px;}
+  .plate-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-deep);}
+  .plate-body h3{font-family:'Fraunces',serif;font-size:26px;font-weight:500;}
+  .plate-body p{color:#4a4d4f;font-size:15px;}
+  .plate-body .plate-meta{display:flex;gap:22px;margin-top:6px;font-family:'Space Mono',monospace;font-size:11px;color:var(--stone);text-transform:uppercase;letter-spacing:0.06em;}
+
+  /* ---------- ABOUT ---------- */
+  #about .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;}
+  .about-copy p{margin-bottom:20px;font-size:17px;color:#3a3d3f;max-width:520px;}
+  .about-copy .signoff{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--teal-deep);margin-top:30px;}
+  .timeline{border-left:1px solid var(--line);padding-left:32px;display:flex;flex-direction:column;gap:26px;}
+  .tl-row{position:relative;}
+  .tl-row::before{content:'';position:absolute;left:-37px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--brass);}
+  .tl-role{font-family:'Fraunces',serif;font-size:19px;font-weight:500;}
+  .tl-co{font-family:'Space Mono',monospace;font-size:12px;color:var(--stone);text-transform:uppercase;letter-spacing:0.05em;margin-top:3px;}
+
+  /* ---------- CAPABILITIES ---------- */
+  #skills{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-deep);}
+  .cap-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);}
+  .cap-item{background:var(--paper-deep);padding:34px 20px;display:flex;flex-direction:column;gap:10px;}
+  .cap-item .n{font-family:'Space Mono',monospace;color:var(--brass);font-size:12px;}
+  .cap-item .t{font-family:'Fraunces',serif;font-size:17px;font-weight:500;line-height:1.25;}
+
+  /* ---------- CONTACT ---------- */
+  #contact{padding:130px 0;text-align:center;}
+  #contact .eyebrow{justify-content:center;}
+  #contact h2{
+    font-family:'Fraunces',serif;font-weight:500;font-size:clamp(38px,6vw,72px);
+    max-width:820px;margin:0 auto 40px;line-height:1.08;letter-spacing:-0.01em;
+  }
+  #contact h2 em{font-style:italic;color:var(--teal-deep);font-weight:300;}
+  .contact-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:10px;}
+
+  footer{
+    border-top:1px solid var(--line);padding:34px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'Space Mono',monospace;font-size:11px;color:var(--stone);text-transform:uppercase;letter-spacing:0.05em;
+  }
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .navburger{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-side{align-items:flex-start;}
+    .stamp{transform:rotate(-8deg);}
+    #about .wrap{grid-template-columns:1fr;gap:44px;}
+    .cap-grid{grid-template-columns:repeat(2,1fr);}
+    .plate,.plate:nth-child(even) .plate-visual{grid-template-columns:1fr;order:initial;}
+    .plate-visual{min-height:200px;}
+    .toc-item{grid-template-columns:34px 1fr;row-gap:6px;}
+    .toc-tag,.toc-arrow{grid-column:2;}
+    footer{flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="mark"><span class="dot"></span>AKSHTA NIGUDKAR</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="navburger" onclick="document.querySelector('.navlinks').classList.toggle('show')">Menu</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rule"></span>Associate Creative Director — Vol. 10, Ten Years of Brand Work</div>
+    <div class="hero-grid">
+      <h1 class="nameplate">Akshta<br><em>Nigudkar</em></h1>
+      <div class="hero-side">
+        <div class="stamp">
+          <svg viewBox="0 0 132 132"><path id="circlePath" d="M 66,66 m -50,0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0" fill="none"/>
+            <text font-family="Space Mono, monospace" font-size="9.5" letter-spacing="2" fill="#0A4747">
+              <textPath href="#circlePath" startOffset="0%">APPROVED FOR PRESS · APPROVED FOR PRESS · </textPath>
+            </text>
+          </svg>
+          <div class="center">EST.<br>2014</div>
+        </div>
+      </div>
+    </div>
+    <p class="hero-copy">I build brand identities and campaigns that hold up across every touchpoint — print, digital, social, and out-of-home. Ten years across Mumbai's agency world, now based in St. Louis and taking on select freelance and full-time creative direction work.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#work">View the Work</a>
+      <a class="btn" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Contents</h2>
+      <div class="meta">2014 — 2026</div>
+    </div>
+
+    <div class="toc">
+      <div class="toc-item reveal">
+        <div class="swatch" style="background:#1E4FA3"></div>
+        <div class="toc-num">01</div>
+        <div class="toc-name">Bajaj</div>
+        <div class="toc-tag">Brand Campaign</div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-item reveal">
+        <div class="swatch" style="background:#0B2540"></div>
+        <div class="toc-num">02</div>
+        <div class="toc-name">AU Small Finance Bank</div>
+        <div class="toc-tag">Integrated ATL / BTL</div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-item reveal">
+        <div class="swatch" style="background:#0057A3"></div>
+        <div class="toc-num">03</div>
+        <div class="toc-name">Nivea</div>
+        <div class="toc-tag">Digital &amp; Social</div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-item reveal">
+        <div class="swatch" style="background:#A9814A"></div>
+        <div class="toc-num">04</div>
+        <div class="toc-name">TBZ Jewellers</div>
+        <div class="toc-tag">Brand Identity</div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-item reveal">
+        <div class="swatch" style="background:#5B2E6F"></div>
+        <div class="toc-num">05</div>
+        <div class="toc-name">Inorbit Mall</div>
+        <div class="toc-tag">OOH &amp; Retail</div>
+        <div class="toc-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="plates">
+      <div class="plate reveal">
+        <div class="plate-visual" style="background:linear-gradient(135deg,#1E4FA3,#123067);">
+          <div class="brandtype">BAJAJ</div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-tag">Brand Campaign</div>
+          <h3>A mass-market brand made to feel personal again</h3>
+          <p>Led concept and art direction across a multi-market push spanning television, print, and digital — built to travel across languages and regions without losing its core idea.</p>
+          <div class="plate-meta"><span>Concept</span><span>Art Direction</span><span>ATL / Digital</span></div>
+        </div>
+      </div>
+
+      <div class="plate reveal">
+        <div class="plate-visual" style="background:linear-gradient(135deg,#0B2540,#050f1c);">
+          <div class="brandtype">AU BANK</div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-tag">Integrated ATL / BTL</div>
+          <h3>Trust, designed at branch scale</h3>
+          <p>Directed an integrated campaign spanning above- and below-the-line touchpoints — from branch collateral to city-wide out-of-home — for one of India's fastest-growing small finance banks.</p>
+          <div class="plate-meta"><span>Creative Direction</span><span>OOH</span><span>Collateral System</span></div>
+        </div>
+      </div>
+
+      <div class="plate reveal">
+        <div class="plate-visual" style="background:linear-gradient(135deg,#0057A3,#00365f);">
+          <div class="brandtype">NIVEA</div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-tag">Digital &amp; Social</div>
+          <h3>A global skincare voice, made local</h3>
+          <p>Shaped always-on social content and digital campaign moments for a global personal-care brand, translating a worldwide identity into work that felt native to the local market.</p>
+          <div class="plate-meta"><span>Social Strategy</span><span>Content Systems</span><span>Digital</span></div>
+        </div>
+      </div>
+
+      <div class="plate reveal">
+        <div class="plate-visual" style="background:linear-gradient(135deg,#A9814A,#7a5c33);">
+          <div class="brandtype">TBZ<br>JEWELLERS</div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-tag">Brand Identity</div>
+          <h3>Heritage, restyled for a new generation</h3>
+          <p>Developed brand identity and campaign work for one of India's oldest jewellery houses — balancing generations of craft heritage against a younger, design-forward audience.</p>
+          <div class="plate-meta"><span>Identity</span><span>Print</span><span>Campaign Concept</span></div>
+        </div>
+      </div>
+
+      <div class="plate reveal">
+        <div class="plate-visual" style="background:linear-gradient(135deg,#5B2E6F,#38193f);">
+          <div class="brandtype">INORBIT<br>MALL</div>
+        </div>
+        <div class="plate-body">
+          <div class="plate-tag">OOH &amp; Retail</div>
+          <h3>Making a mall a destination, not a stop</h3>
+          <p>Built retail marketing and out-of-home creative to drive footfall and reposition a shopping destination as a lifestyle and events hub, not just a place to shop.</p>
+          <div class="plate-meta"><span>OOH</span><span>Retail Marketing</span><span>Events Creative</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-copy reveal">
+      <div class="section-head" style="border:none;padding-bottom:0;margin-bottom:34px;">
+        <h2>About</h2>
+      </div>
+      <p>I'm an Associate Creative Director with over ten years in integrated advertising — building brand identities, campaigns, and content systems across FMCG, BFSI, retail, and lifestyle categories.</p>
+      <p>My background is rooted in Mumbai's agency world, where I worked across print, digital, social, and out-of-home for both mass-market and premium brands. I care about ideas that survive contact with every format they're translated into.</p>
+      <p>I'm currently based in St. Louis, Missouri, and open to freelance projects and full-time creative direction roles across the US market.</p>
+      <div class="signoff">Let's build something sharp together.</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-row reveal">
+        <div class="tl-role">Associate Creative Director</div>
+        <div class="tl-co">DOJO</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-role">Creative / Art Direction</div>
+        <div class="tl-co">MullenLowe Lintas Group</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-role">Creative / Art Direction</div>
+        <div class="tl-co">22feet Tribal Worldwide</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-role">Art Direction</div>
+        <div class="tl-co">Infectious Advertising</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-role">Art Direction</div>
+        <div class="tl-co">Togglehead</div>
+      </div>
+      <div class="tl-row reveal">
+        <div class="tl-role">B.Com, University of Mumbai</div>
+        <div class="tl-co">Diploma, Commercial Arts · Photography Certification</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Capabilities</h2>
+      <div class="meta">Discipline Index</div>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-item reveal"><div class="n">01</div><div class="t">Brand Identity</div></div>
+      <div class="cap-item reveal"><div class="n">02</div><div class="t">Campaign Concepting</div></div>
+      <div class="cap-item reveal"><div class="n">03</div><div class="t">Digital &amp; Social</div></div>
+      <div class="cap-item reveal"><div class="n">04</div><div class="t">Print &amp; OOH</div></div>
+      <div class="cap-item reveal"><div class="n">05</div><div class="t">ATL / BTL Direction</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow"><span class="rule"></span>Open for Freelance &amp; Full-Time Work</div>
+    <h2>Have a brand that needs <em>a sharper idea?</em></h2>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:akshtan@gmail.com">akshtan@gmail.com</a>
+      <a class="btn" href="https://www.behance.net/akshtan7863" target="_blank" rel="noopener">Behance ↗</a>
+      <a class="btn" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;">
+    <div>© 2026 Akshta Nigudkar</div>
+    <div>St. Louis, MO · Available Worldwide (Remote)</div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
